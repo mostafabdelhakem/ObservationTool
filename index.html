@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Classroom Observation Tool | Al Wahda Private School</title>
+   <link rel="stylesheet" href="style.css" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+</head>
+
+<body>
+
+   <!-- Top bar -->
+   <div class="topbar">
+      <span class="topbar-label">🏫 Al Wahda Private School — Athena Education</span>
+      <div class="topbar-actions">
+         <button id="btn-clear" class="btn btn-ghost" title="Clear all fields">↺ Reset</button>
+         <button id="btn-print" class="btn btn-primary" title="Print or Save as PDF (Ctrl+Shift+S)">🖨 Print / Save as
+            PDF</button>
+      </div>
+   </div>
+
+   <main>
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+         <div class="progress-label">Form Completion: <span id="pct">0%</span></div>
+         <div class="progress-track">
+            <div class="progress-bar" id="progress-bar"></div>
+         </div>
+      </div>
+
+      <!-- Printable area -->
+      <div id="form-area">
+
+         <!-- Header -->
+         <header class="form-header">
+            <div class="header-logo left">
+               <img src="athenaLogo.png" alt="Athena Education Logo" class="logo-img" />
+            </div>
+            <div class="header-title">
+               <h1>Classroom Observation Tool</h1>
+            </div>
+            <div class="header-logo right">
+               <img src="alwahdaLogo.png" alt="Al Wahda Private School Logo" class="logo-img" />
+            </div>
+         </header>
+
+         <!-- Meta row -->
+         <section class="meta-row">
+            <div class="meta-field">
+               <label>Teacher Name</label>
+               <input type="text" id="teacher-name" placeholder="Enter teacher name…" autocomplete="off" />
+            </div>
+            <div class="meta-field">
+               <label>Observer Name</label>
+               <input type="text" id="observer-name" placeholder="Enter observer name…" autocomplete="off" />
+            </div>
+            <div class="meta-field">
+               <label>Date</label>
+               <input type="date" id="obs-date" />
+            </div>
+            <div class="meta-field">
+               <label>Time</label>
+               <input type="time" id="obs-time" />
+            </div>
+            <div class="meta-field">
+               <label>Subject / Grade</label>
+               <input type="text" id="subject-grade" placeholder="e.g. ICT – Grade 9" autocomplete="off" />
+            </div>
+         </section>
+
+         <!-- Observation Table -->
+         <section class="obs-section">
+            <div class="table-header-row">
+               <span class="col-area">Area</span>
+               <span class="col-obs">Observation Criteria</span>
+               <span class="col-status-label">Status</span>
+               <span class="col-comments">Comments / Notes</span>
+            </div>
+
+            <div class="obs-row" data-row="1">
+               <div class="col-area"><span class="row-num">01</span>
+                  <p>Lesson Objectives &amp; Success Criteria</p>
+               </div>
+               <div class="col-obs">Objectives clearly stated and match with Pacing Guide and lesson plan approved for
+                  the week.</div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="1"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="2">
+               <div class="col-area"><span class="row-num">02</span>
+                  <p>Student Engagement</p>
+               </div>
+               <div class="col-obs">Questioning techniques and instruction facilitate student engagement. All activities
+                  are suitable for online learning mode.</div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="2"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="3">
+               <div class="col-area"><span class="row-num">03</span>
+                  <p>Differentiation / Inclusion</p>
+               </div>
+               <div class="col-obs">Different tasks &amp; activities for different levels including SEN students are in
+                  place with appropriate challenge, questioning techniques &amp; depth.</div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="3"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="4">
+               <div class="col-area"><span class="row-num">04</span>
+                  <p>Class Management &amp; Wellbeing</p>
+               </div>
+               <div class="col-obs">Behavior for Learning and wellbeing activities are clearly reflected in the lesson.
+               </div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="4"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="5">
+               <div class="col-area"><span class="row-num">05</span>
+                  <p>Use of Technology / Platforms &amp; Online Tools</p>
+               </div>
+               <div class="col-obs">Effective use of technology and online tools utilized during the lesson.</div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="5"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="6">
+               <div class="col-area"><span class="row-num">06</span>
+                  <p>Classroom Routines / Transitions</p>
+               </div>
+               <div class="col-obs">Overall structure is constructive and positive with smooth routines and transitions.
+               </div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="6"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+
+            <div class="obs-row" data-row="7">
+               <div class="col-area"><span class="row-num">07</span>
+                  <p>Other Areas Related to the Observation</p>
+               </div>
+               <div class="col-obs">
+                  <textarea class="criteria-edit" placeholder="Describe additional area observed…" rows="3"></textarea>
+               </div>
+               <div class="col-status"></div>
+               <div class="col-comments">
+                  <select class="quick-comment-select" data-row="7"></select>
+                  <textarea placeholder="Write your notes here…" rows="3"></textarea>
+               </div>
+            </div>
+         </section>
+
+         <!-- Summary -->
+         <section class="summary-chips-section">
+            <h3>Quick Summary</h3>
+            <div class="chips-row">
+               <div class="chip observed-chip"><span id="count-observed">0</span> Observed</div>
+               <div class="chip partial-chip"><span id="count-partial">0</span> Partial</div>
+               <div class="chip not-chip"><span id="count-not">0</span> Not Observed</div>
+               <div class="chip pending-chip"><span id="count-pending">7</span> Pending</div>
+            </div>
+         </section>
+
+         <!-- Overall Rating -->
+         <section class="rating-section">
+            <h3>Overall Lesson Rating</h3>
+            <div class="rating-buttons">
+               <button class="rating-btn" data-rating="outstanding">⭐ Outstanding</button>
+               <button class="rating-btn" data-rating="good">👍 Good</button>
+               <button class="rating-btn" data-rating="requires-improvement">⚠ Requires Improvement</button>
+               <button class="rating-btn" data-rating="inadequate">❌ Inadequate</button>
+            </div>
+         </section>
+
+         <!-- Final Comments -->
+         <section class="final-comments">
+            <h3>Final Comments &amp; Summary</h3>
+            <textarea id="final-comments" placeholder="Write your overall comments and summary of the observation here…"
+               rows="6"></textarea>
+         </section>
+
+         <!-- Strengths & Development -->
+         <section class="two-col-section">
+            <div class="two-col-card strengths">
+               <h4>✅ Strengths Observed</h4>
+               <textarea placeholder="List key strengths…" rows="5"></textarea>
+            </div>
+            <div class="two-col-card development">
+               <h4>🎯 Areas for Development</h4>
+               <textarea placeholder="List areas to improve…" rows="5"></textarea>
+            </div>
+         </section>
+
+         <!-- Signatures -->
+         <section class="signatures-section">
+            <div class="sig-block">
+               <label>Teacher Signature</label>
+               <canvas id="sig-teacher" width="300" height="80"></canvas>
+               <div class="sig-actions">
+                  <button class="sig-clear-btn" data-canvas="sig-teacher">Clear</button>
+                  <span class="sig-typed-label">Or type name:</span>
+                  <input type="text" class="sig-typed" placeholder="Type full name…" id="sig-teacher-typed" />
+               </div>
+            </div>
+            <div class="sig-block">
+               <label>Observer Signature</label>
+               <canvas id="sig-observer" width="300" height="80"></canvas>
+               <div class="sig-actions">
+                  <button class="sig-clear-btn" data-canvas="sig-observer">Clear</button>
+                  <span class="sig-typed-label">Or type name:</span>
+                  <input type="text" class="sig-typed" placeholder="Type full name…" id="sig-observer-typed" />
+               </div>
+            </div>
+         </section>
+
+         <!-- Footer -->
+         <footer class="form-footer">
+            <div class="footer-info">
+               <span>📞 Landline: 06 516 0500</span>
+               <span>📠 Fax: 06 558 7510</span>
+               <span>🌐 www.wschool.ae</span>
+               <span>📮 P.O.Box: 67222, Al Qarayen 3, Sharjah</span>
+            </div>
+         </footer>
+
+      </div><!-- end #form-area -->
+
+   </main>
+
+   <div id="toast"></div>
+   <script src="script.js"></script>
+</body>
+
+</html>
